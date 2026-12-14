@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AquaClimate AI | Climate-smart farming assistant</title>
+<style>
+:root{--green:#176b45;--green2:#e8f5ed;--ink:#18332a;--muted:#61746b;--blue:#eaf4fb;--line:#dce8df;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f5f8f5;color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,#124b35,#21845a);color:white;padding:28px 6vw 34px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.brand{font-weight:800;font-size:1.2rem;letter-spacing:.2px}.tag{font-size:.82rem;background:#ffffff22;padding:7px 11px;border-radius:20px}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;margin:8px 0 12px;max-width:760px}
+header p{max-width:720px;color:#e4f3e9;margin:0}
+main{max-width:1100px;margin:26px auto;padding:0 18px}
+.section-title{margin:30px 0 12px;font-size:1.45rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 5px 18px #173c2910}
+.metric{font-size:1.9rem;font-weight:800;color:var(--green)}.muted{color:var(--muted);font-size:.92rem}
+label{display:block;font-weight:700;font-size:.9rem;margin:10px 0 5px}
+input,select{width:100%;padding:11px;border:1px solid #cbd9cf;border-radius:9px;background:white;font-size:1rem;color:var(--ink)}
+button{background:var(--green);color:white;border:0;border-radius:10px;padding:12px 17px;font-weight:700;font-size:.98rem;cursor:pointer;margin-top:14px}
+button:hover{background:#105638}.result{background:var(--green2);border-left:4px solid var(--green);padding:14px;border-radius:9px;margin-top:14px}
+.bar{height:12px;background:#e3ece6;border-radius:20px;overflow:hidden;margin-top:8px}.fill{height:100%;width:50%;background:#35a56d}
+.pill{display:inline-block;background:var(--blue);padding:5px 9px;border-radius:20px;font-size:.8rem;margin:3px 4px 3px 0}
+.stage-list{padding-left:19px}.stage-list li{margin:6px 0}
+footer{max-width:1100px;margin:28px auto;padding:0 18px 35px;color:var(--muted);font-size:.86rem}
+.notice{background:#fff7e6;border:1px solid #f0dba8;border-radius:12px;padding:14px;margin-top:20px}
+a{color:var(--green)}
+@media(max-width:560px){header{padding:22px 18px}nav{margin-bottom:20px}}
+</style>
+</head>
+<body>
+<header>
+<nav><div class="brand">🌱 AquaClimate AI</div><div class="tag">Climate • Water • Crop growing</div></nav>
+<h1>Smarter water decisions for climate-resilient farming.</h1>
+<p>A demonstration web prototype combining climate information, soil-moisture inputs and practical crop-growing guidance for farmers.</p>
+</header>
+<main>
+<h2 class="section-title">Farm conditions dashboard</h2>
+<div class="grid">
+<div class="card"><div class="muted">Soil moisture input</div><div class="metric" id="moistureMetric">35%</div><div class="bar"><div class="fill" id="moistureBar"></div></div></div>
+<div class="card"><div class="muted">Temperature input</div><div class="metric" id="tempMetric">24°C</div><div class="muted">Illustrative reading</div></div>
+<div class="card"><div class="muted">Expected rainfall</div><div class="metric" id="rainMetric">5 mm</div><div class="muted">Illustrative forecast input</div></div>
+</div>
+<div class="grid" style="margin-top:15px">
+<section class="card">
+<h3>Enter field conditions</h3>
+<label for="crop">Crop</label><select id="crop"><option>Maize</option><option>Beans</option><option>Irish potatoes</option></select>
+<label for="stage">Growth stage</label><select id="stage"><option>Establishment</option><option>Vegetative growth</option><option>Flowering</option><option>Grain / tuber development</option><option>Maturity</option></select>
+<label for="soil">Soil type</label><select id="soil"><option>Loamy</option><option>Clay</option><option>Sandy</option></select>
+<label for="moisture">Soil moisture (%)</label><input id="moisture" type="number" min="0" max="100" value="35">
+<label for="temperature">Temperature (°C)</label><input id="temperature" type="number" min="-5" max="60" value="24">
+<label for="rainfall">Expected rainfall (mm)</label><input id="rainfall" type="number" min="0" max="300" value="5">
+<button onclick="analyse()">Analyse conditions</button>
+<button onclick="resetDemo()" style="background:#60766b">Reset demo</button>
+<div id="recommendation" class="result" aria-live="polite"><strong>Demo result:</strong> Enter field readings and select “Analyse conditions” to view an illustrative recommendation.</div>
+</section>
+<section class="card">
+<h3>How the demo works</h3>
+<ol class="stage-list">
+<li><strong>Collect:</strong> farmer enters soil and weather observations.</li>
+<li><strong>Analyse:</strong> simple transparent rules compare moisture and expected rainfall.</li>
+<li><strong>Recommend:</strong> the dashboard displays a cautious irrigation prompt.</li>
+<li><strong>Improve:</strong> future versions could connect validated weather data and IoT sensors.</li>
+</ol>
+<p class="muted">This version uses manual sample inputs and rule-based logic. It does not connect to live sensors or a trained machine-learning model.</p>
+</section>
+</div>
+
+<h2 class="section-title">Crop growing assistant</h2>
+<p class="muted">General learning notes for three commonly grown crops. Timing and field practices vary by variety, altitude, season and local conditions.</p>
+<div class="grid">
+<article class="card"><h3>🌽 Maize</h3><span class="pill">Cereal crop</span><span class="pill">Warm conditions</span>
+<ul class="stage-list"><li><b>Before planting:</b> prepare a well-drained field and use quality seed suited to the area.</li><li><b>Establishment:</b> maintain suitable moisture while seedlings establish; avoid waterlogging.</li><li><b>Vegetative growth:</b> monitor weeds and crop nutrition; check soil moisture regularly.</li><li><b>Flowering and grain fill:</b> avoid moisture stress where possible; observe rainfall and field conditions.</li><li><b>Maturity:</b> harvest when the crop is mature and dry grain safely before storage.</li></ul></article>
+<article class="card"><h3>🫘 Beans</h3><span class="pill">Legume</span><span class="pill">Good drainage</span>
+<ul class="stage-list"><li><b>Before planting:</b> select healthy seed and a field that drains well.</li><li><b>Establishment:</b> keep the seedbed suitably moist, not saturated.</li><li><b>Vegetative growth:</b> control weeds early and inspect plants regularly.</li><li><b>Flowering and pod formation:</b> monitor moisture and watch for pest or disease symptoms.</li><li><b>Maturity:</b> harvest when pods mature; dry produce thoroughly before storage.</li></ul></article>
+<article class="card"><h3>🥔 Irish potatoes</h3><span class="pill">Tuber crop</span><span class="pill">Loose soil</span>
+<ul class="stage-list"><li><b>Before planting:</b> use healthy certified or trusted seed tubers and loose, well-drained soil.</li><li><b>Establishment:</b> maintain even moisture without leaving the soil waterlogged.</li><li><b>Vegetative growth:</b> earth up as appropriate and monitor crop health.</li><li><b>Tuber development:</b> avoid major moisture fluctuations; check for disease and drainage problems.</li><li><b>Maturity:</b> follow local harvest guidance and handle tubers carefully.</li></ul></article>
+</div>
+<div class="card" style="margin-top:15px">
+<h3>Growing advice and local support</h3>
+<p>Use this section as an educational starting point, not a substitute for locally validated agronomic advice. Before making farm decisions, confirm recommended varieties, planting dates, spacing, fertiliser use, pest management and irrigation practices with Rwanda agricultural extension officers or trusted agronomy sources.</p>
+</div>
+<div class="notice"><strong>Prototype transparency:</strong> All dashboard readings are simulated. The irrigation output is generated by simple demonstration rules, not a validated crop-water model. No live weather service, IoT hardware or trained AI model is connected. Do not use this demo alone to make real farm decisions.</div>
+</main>
+<footer> A student innovation prototype • AquaClimate Innovators • Climate and Environment </footer>
+<script>
+function analyse(){
+ const m=Number(document.getElementById('moisture').value),t=Number(document.getElementById('temperature').value),r=Number(document.getElementById('rainfall').value);
+ const crop=document.getElementById('crop').value,stage=document.getElementById('stage').value,soil=document.getElementById('soil').value;
+ if(!Number.isFinite(m)||m<0||m>100||!Number.isFinite(t)||!Number.isFinite(r)||r<0){document.getElementById('recommendation').innerHTML='<strong>Please check your inputs.</strong> Moisture must be 0–100%, and rainfall must not be negative.';return;}
+ document.getElementById('moistureMetric').textContent=m+'%';document.getElementById('moistureBar').style.width=m+'%';
+ document.getElementById('tempMetric').textContent=t+'°C';document.getElementById('rainMetric').textContent=r+' mm';
+ let msg;
+ if(m<30&&r<5) msg='The entered soil moisture is low and little rain is expected. Check the field directly and consult local guidance about whether irrigation is needed.';
+ else if(m<45&&r>=5) msg='Moisture is moderate-low, but rainfall is expected. Recheck the field after the rain before deciding whether to irrigate.';
+ else if(m>80||soil==='Clay'&&m>65) msg='The entered moisture is high. Check drainage and avoid adding water until field conditions are assessed.';
+ else msg='The entered moisture is not in the demo’s low or high alert range. Continue monitoring soil and weather conditions.';
+ document.getElementById('recommendation').innerHTML='<strong>Illustrative analysis for '+crop+' — '+stage+':</strong> '+msg+' <br><span class="muted">Rule-based demo only; verify conditions in the field.</span>';
+}
+function resetDemo(){document.getElementById('crop').value='Maize';document.getElementById('stage').value='Establishment';document.getElementById('soil').value='Loamy';document.getElementById('moisture').value=35;document.getElementById('temperature').value=24;document.getElementById('rainfall').value=5;analyse();document.getElementById('recommendation').innerHTML='<strong>Demo reset.</strong> Sample readings restored.';}
+analyse();
+</script>
+</body></html>
